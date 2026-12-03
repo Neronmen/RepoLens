@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="RepoLens: ask a repo, get receipts">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1d2410" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" x2="1">
+      <stop offset="0" stop-color="#0a0a0a" stop-opacity="1"/>
+      <stop offset=".55" stop-color="#0a0a0a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="300" fill="#0a0a0a"/>
+  <rect width="1200" height="300" fill="url(#grid)"/>
+
+  <!-- đồ thị: agent đi qua các file -->
+  <g stroke="#3a4a17" stroke-width="1.2">
+    <line x1="760" y1="70" x2="880" y2="140"/><line x1="880" y1="140" x2="1010" y2="90"/>
+    <line x1="880" y1="140" x2="960" y2="230"/><line x1="960" y1="230" x2="1100" y2="200"/>
+    <line x1="1010" y1="90" x2="1120" y2="120"/><line x1="760" y1="70" x2="800" y2="220"/>
+    <line x1="800" y1="220" x2="960" y2="230"/><line x1="1100" y1="200" x2="1120" y2="120"/>
+  </g>
+  <path d="M760 70 L880 140 L960 230 L1100 200" fill="none" stroke="#c6f432" stroke-width="2.2" stroke-dasharray="7 7" filter="url(#glow)">
+    <animate attributeName="stroke-dashoffset" from="140" to="0" dur="3s" repeatCount="indefinite"/>
+  </path>
+  <g fill="#5b5b60">
+    <circle cx="1010" cy="90" r="9"/><circle cx="1120" cy="120" r="7"/><circle cx="800" cy="220" r="8"/>
+  </g>
+  <g fill="#c6f432" filter="url(#glow)">
+    <circle cx="760" cy="70" r="9"/><circle cx="880" cy="140" r="12"/><circle cx="960" cy="230" r="9"/>
+    <circle cx="1100" cy="200" r="11"><animate attributeName="r" values="11;15;11" dur="1.6s" repeatCount="indefinite"/></circle>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" fill="#9fb85a">
+    <text x="896" y="134">search_code</text><text x="976" y="252">read_file</text><text x="1028" y="226">cite ✓</text>
+  </g>
+  <rect width="760" height="300" fill="url(#fade)"/>
+
+  <text x="64" y="86" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="16" letter-spacing="3" fill="#c6f432">&gt; AGENTIC CODE Q&amp;A_</text>
+  <text x="62" y="160" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-2" fill="#f2f2f2">RepoLens</text>
+  <text x="64" y="206" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#b4b4b8">Ask a repo. Get receipts.</text>
+  <text x="64" y="250" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" fill="#6f6f75">every answer cites file:line · every citation is verified</text>
+</svg>

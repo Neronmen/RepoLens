@@ -1,3 +1,14 @@
+<p align="center">
+  <img src="docs/banner.svg" alt="RepoLens: ask a repo, get receipts" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://repo-lens-ruby.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/live_demo-repo--lens--ruby.vercel.app-c6f432?style=for-the-badge&labelColor=0a0a0a"></a>
+  <a href="https://github.com/Neronmen/RepoLens/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Neronmen/RepoLens/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=0a0a0a&color=c6f432"></a>
+  <img alt="Benchmark" src="https://img.shields.io/badge/benchmark-17%2F18-c6f432?style=for-the-badge&labelColor=0a0a0a">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-259-c6f432?style=for-the-badge&labelColor=0a0a0a">
+</p>
+
 # RepoLens
 
 **Ask a GitHub repo questions and get answers with receipts.**
@@ -6,10 +17,19 @@ Paste a public repo. An AI agent searches the code, reads the files it needs, an
 citations like `signer.py:236-241`. Every citation is checked against the index, and you can
 watch each step the agent took.
 
-**Live demo:** https://repo-lens-ruby.vercel.app (free hosting: the first request after idle can take
-about half a minute while the server wakes up).
+<p align="center">
+  <img src="docs/demo.gif" alt="Asking RepoLens how itsdangerous verifies a signature: the agent searches, reads signer.py, answers with verified citations, and a click opens the cited lines" width="100%">
+</p>
+
+**Live demo:** https://repo-lens-ruby.vercel.app. Try `pallets/itsdangerous` and ask
+"How does the signer verify a signature?". A scheduled job keeps the free server awake; if it did fall
+asleep, the first request takes about half a minute.
 
 It runs entirely on free tiers: no paid server, no paid database, no paid model.
+
+| Start from any public repo | Click a citation, land on the exact lines |
+|---|---|
+| ![Landing page](docs/landing.png) | ![Answer with verified citations next to the cited code](docs/code.png) |
 
 ## What makes it different from "chat with your code"
 
@@ -45,7 +65,7 @@ flowchart LR
     I -- "zip from codeload.github.com" --> G[(GitHub)]
     I --> D[(SQLite<br/>files + FTS5)]
     U -- "POST /api/repos/id/ask<br/>(SSE stream)" --> A[Agent loop]
-    A <-- "tool calls" --> T["search_code · grep<br/>list_files · read_file"]
+    A <-- "tool calls" --> T["search_code · grep<br/>list_files · read_file<br/>scan_secrets"]
     T --> D
     A <-- "stream" --> M[Gemini]
     A -- "token · tool_call · tool_result<br/>citations · usage" --> U
@@ -54,7 +74,7 @@ flowchart LR
 1. **Index.** The repo zip is downloaded with a size cap, filtered to real source files (no lock files,
    minified code, binaries or `node_modules`), split into overlapping chunks that prefer to break at
    blank lines, and stored in SQLite with an FTS5 full-text index ranked by bm25.
-2. **Investigate.** The agent runs a bounded loop (at most 6 model calls). It chooses among four
+2. **Investigate.** The agent runs a bounded loop (at most 6 model calls). It chooses among five
    read-only tools, sees their output, and decides what to do next. Old tool results are trimmed
    before being resent so token use does not balloon.
 3. **Cite.** The final answer is parsed for `[path:start-end]` citations and each one is verified.

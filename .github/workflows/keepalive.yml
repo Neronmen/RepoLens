@@ -1,0 +1,17 @@
+name: Keep demo awake
+
+# Render bản miễn phí cho server ngủ sau 15 phút không có ai gọi, lần mở đầu tiên phải chờ 30-60 giây.
+# Cứ 10 phút gọi /health một lần để người xem demo không gặp cảnh đó.
+# (Render miễn phí cho 750 giờ/tháng, đủ chạy liên tục một service.)
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping backend
+        run: curl -fsS --retry 3 --retry-delay 20 --max-time 90 https://repolens-api-69r1.onrender.com/health
