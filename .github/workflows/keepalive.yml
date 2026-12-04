@@ -2,10 +2,12 @@ name: Keep demo awake
 
 # Render bản miễn phí cho server ngủ sau 15 phút không có ai gọi, lần mở đầu tiên phải chờ 30-60 giây.
 # Cứ 10 phút gọi /health một lần để người xem demo không gặp cảnh đó.
-# (Render miễn phí cho 750 giờ/tháng, đủ chạy liên tục một service.)
+# Render miễn phí cho 750 giờ/tháng cho cả tài khoản, dùng chung với LeadPilot. Nên chỉ giữ thức
+# từ 7h đến 24h giờ Việt Nam (0h-17h UTC, khoảng 530 giờ/tháng); ban đêm server ngủ, phần giờ còn lại
+# để demo LeadPilot chạy khi có người vào.
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/10 0-16 * * *"
   workflow_dispatch:
 
 jobs:
